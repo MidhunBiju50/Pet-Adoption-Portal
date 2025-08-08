@@ -12,8 +12,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email    = $_POST['email'];
     $password = $_POST['password'];
 
-    // Updated to match correct table and field names
-    $stmt = $conn->prepare("SELECT user_id, password FROM user WHERE email = ?");
+    // Query the users table for authentication
+    $stmt = $conn->prepare("SELECT user_id, password FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $stmt->store_result();
@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           $_SESSION['user_id'] = $user_id;
 
           // Get user's first name from DB
-          $stmt_name = $conn->prepare("SELECT fname FROM user WHERE user_id = ?");
+          $stmt_name = $conn->prepare("SELECT fname FROM users WHERE user_id = ?");
           $stmt_name->bind_param("i", $user_id);
           $stmt_name->execute();
           $stmt_name->bind_result($fname);

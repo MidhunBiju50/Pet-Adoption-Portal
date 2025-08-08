@@ -108,11 +108,11 @@ $result = $conn->query($sql);
                 echo "<h3>" . htmlspecialchars($row["name"]) . "</h3>";
                 echo "<p>" . htmlspecialchars($row["breed"]) . " - Age: " . htmlspecialchars($row["age"]) . "</p>";
                 echo "<p>" . htmlspecialchars($row["description"]) . "</p>";
-                echo "<a class='adopt-btn' href='pet.php?id=" . $row["id"] . "'>Adopt</a>";
+                echo "<a class='adopt-btn' href='pet.php?id=" . $row["pet_id"] . "'>Adopt</a>";
                 echo "</div>";
             }
         } else {
-            echo "<p>No birds available for adoption right now.</p>";
+            echo "<p>No cats available for adoption right now.</p>";
         }
         $conn->close();
         ?>

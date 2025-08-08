@@ -17,7 +17,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $lname      = $_POST['lname'];
     $email      = $_POST['email'];
     $phone      = $_POST['phone'];
-    $user_type  = $_POST['user_type'];
     $password   = $_POST['password'];
     $confirm_pw = $_POST['confirm_password'];
     if(!filter_var(value: $email, filter: FILTER_VALIDATE_EMAIL)){
@@ -28,7 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "❌ Passwords do not match.";
     } else {
         // Check for duplicate email
-        $check_email = $conn->prepare("SELECT user_id FROM user WHERE email = ?");
+        $check_email = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $check_email->bind_param("s", $email);
         $check_email->execute();
         $check_email->store_result();
@@ -40,8 +39,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
             // Insert user
-            $stmt = $conn->prepare("INSERT INTO user (fname, lname, email, phone, role, password) VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("ssssss", $fname, $lname, $email, $phone, $user_type, $hashed_password);
+            $stmt = $conn->prepare("INSERT INTO users (fname, lname, email, phone, password) VALUES (?, ?, ?, ?, ?)");
+            $stmt->bind_param("sssss", $fname, $lname, $email, $phone, $hashed_password);
 
             if ($stmt->execute()) {
                 $success = "✅ Registration successful! <a href='login.php'>Login now</a>";
@@ -131,12 +130,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <input type="text" name="lname" placeholder="Last Name" required />
       <input type="email" name="email" placeholder="Email Address" required />
       <input type="tel" name="phone" placeholder="Phone Number" required pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter a 10-digit phone number" />
-      <select name="user_type" required>
-        <option value="">Select Role</option>
-        <option value="adopter">Adopter</option>
-        <option value="owner">Pet Owner</option>
-        <option value="admin">Admin</option>
-      </select>
       <input type="password" name="password" placeholder="Password" required />
       <input type="password" name="confirm_password" placeholder="Confirm Password" required />
       <button type="submit">Register</button>

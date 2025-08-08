@@ -104,11 +104,11 @@ $result = $conn->query($sql);
         if ($result->num_rows > 0) {
             while($row = $result->fetch_assoc()) {
                 echo "<div class='card'>";
-                echo "<img src='" . htmlspecialchars($row["image"]) . "' alt='" . htmlspecialchars($row["name"]) . "'>";
+                echo "<img src='" . htmlspecialchars($row["image_path"]) . "' alt='" . htmlspecialchars($row["name"]) . "'>";
                 echo "<h3>" . htmlspecialchars($row["name"]) . "</h3>";
                 echo "<p>" . htmlspecialchars($row["breed"]) . " - Age: " . htmlspecialchars($row["age"]) . "</p>";
                 echo "<p>" . htmlspecialchars($row["description"]) . "</p>";
-                echo "<a class='adopt-btn' href='pet.php?id=" . $row["id"] . "'>Adopt</a>";
+                echo "<a class='adopt-btn' href='pet.php?id=" . $row["pet_id"] . "'>Adopt</a>";
                 echo "</div>";
             }
         } else {

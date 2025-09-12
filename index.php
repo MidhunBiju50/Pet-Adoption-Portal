@@ -150,9 +150,9 @@ session_start();
     <div class="logo">🐾 PetConnect</div>
     <nav>
       <a href="#">Home</a>
-      <a href="#pets">Pets</a>
-      <a href="#clinics">Clinics</a>
-      <a href="#food">Pet Food</a>
+      <a href="view-pets.php">Pets</a>
+      <a href="clinics.php">Clinics</a>
+      <a href="food.php">Pet Food</a>
 
       <?php if (isset($_SESSION['user_id'])): ?>
         <span>👋 Welcome, <?php echo htmlspecialchars($_SESSION['fname']); ?></span>

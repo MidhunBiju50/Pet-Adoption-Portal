@@ -19,10 +19,16 @@ $error = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $message = trim($_POST['message']);
 
-    $stmt = $conn->prepare("INSERT INTO adoption_requests (user_id, pet_id, message) VALUES (?, ?, ?)");
+    $stmt = $conn->prepare("INSERT INTO adoption_requests (user_id, pet_id, notes) VALUES (?, ?, ?)");
     $stmt->bind_param("iis", $user_id, $pet_id, $message);
 
     if ($stmt->execute()) {
+        // Update pet status to Pending
+        $update_stmt = $conn->prepare("UPDATE pets SET status = 'Pending' WHERE pet_id = ?");
+        $update_stmt->bind_param("i", $pet_id);
+        $update_stmt->execute();
+        $update_stmt->close();
+        
         $success = "✅ Adoption request sent successfully!";
     } else {
         $error = "❌ Failed to submit request.";
@@ -30,10 +36,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->close();
 }
 
-// Fetch pet details
+// Fetch pet details with image
 $pet = null;
 if ($pet_id > 0) {
-    $stmt = $conn->prepare("SELECT name, image_url FROM pet WHERE pet_id = ?");
+    $stmt = $conn->prepare("
+        SELECT p.name, pi.image_path 
+        FROM pets p
+        LEFT JOIN (
+            SELECT pet_id, image_path 
+            FROM pet_images 
+            WHERE is_primary = TRUE
+        ) pi ON p.pet_id = pi.pet_id
+        WHERE p.pet_id = ?
+    ");
     $stmt->bind_param("i", $pet_id);
     $stmt->execute();
     $result = $stmt->get_result();
@@ -95,7 +110,7 @@ $conn->close();
   <div class="pet-card">
     <?php if ($pet): ?>
       <h2>Adopt <?= htmlspecialchars($pet['name']) ?></h2>
-      <img src="<?= htmlspecialchars($pet['image_url']) ?>" alt="<?= $pet['name'] ?>" />
+      <img src="<?= htmlspecialchars($pet['image_path']) ?>" alt="<?= htmlspecialchars($pet['name']) ?>" />
       
       <form method="POST">
         <label for="message">Why do you want to adopt?</label><br/>

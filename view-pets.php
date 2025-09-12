@@ -107,6 +107,8 @@
     <a href="index.php">Home</a>
     <?php if (isset($_SESSION['user_id'])): ?>
       <span>👋 Welcome, <?php echo htmlspecialchars($_SESSION['fname']); ?></span>
+      <a href="adoption_requests.php">your requests</a>
+      
       <a href="logout.php">Logout</a>
     <?php else: ?>
       <a href="login.php">Login</a>

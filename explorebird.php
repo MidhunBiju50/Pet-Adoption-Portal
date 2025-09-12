@@ -20,7 +20,7 @@ $sql = "
         FROM pet_images 
         WHERE is_primary = TRUE
     ) pi ON p.pet_id = pi.pet_id
-    WHERE p.type = 'bird' AND p.status = 'Available'
+    WHERE p.type = 'bird' AND p.status != 'Adopted'
     ORDER BY p.created_at DESC";
 $result = $conn->query($sql);
 ?>
@@ -28,7 +28,7 @@ $result = $conn->query($sql);
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Explore Birds | PetConnect</title>
+    <title>Explore birds | PetConnect</title>
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -68,6 +68,26 @@ $result = $conn->query($sql);
             height: 180px;
             object-fit: cover;
         }
+        
+        .relative {
+            position: relative;
+        }
+        
+        .absolute {
+            position: absolute;
+        }
+        
+        .rounded {
+            border-radius: 0.25rem;
+        }
+        
+        .bg-yellow-500 {
+            background-color: #eab308;
+        }
+        
+        .bg-green-500 {
+            background-color: #22c55e;
+        }
 
         .card h3 {
             margin: 10px 0 5px;
@@ -98,21 +118,31 @@ $result = $conn->query($sql);
     </style>
 </head>
 <body>
-    <h2>Available Birds for Adoption 🐦</h2>
+    <h2>Available cat for Adoption </h2>
     <div class="container">
         <?php
         if ($result->num_rows > 0) {
             while($row = $result->fetch_assoc()) {
+                $statusClass = $row["status"] === 'Pending' ? 'bg-yellow-500' : 'bg-green-500';
                 echo "<div class='card'>";
+                echo "<div class='relative'>";
                 echo "<img src='" . htmlspecialchars($row["image_path"]) . "' alt='" . htmlspecialchars($row["name"]) . "'>";
+            
+                echo "<span class='absolute top-2 right-2 px-2 py-1 rounded text-white text-sm {$statusClass}'>" . 
+                     htmlspecialchars($row["status"]) . "</span>";
+                echo "</div>";
                 echo "<h3>" . htmlspecialchars($row["name"]) . "</h3>";
                 echo "<p>" . htmlspecialchars($row["breed"]) . " - Age: " . htmlspecialchars($row["age"]) . "</p>";
                 echo "<p>" . htmlspecialchars($row["description"]) . "</p>";
-                echo "<a class='adopt-btn' href='pet.php?id=" . $row["pet_id"] . "'>Adopt</a>";
+                if ($row["status"] === 'Available') {
+                    echo "<a class='adopt-btn' href='pet.php?id=" . $row["pet_id"] . "'>Adopt</a>";
+                } else {
+                    echo "<span class='adopt-btn' style='background-color: #999; cursor: not-allowed;'>Pending Adoption</span>";
+                }
                 echo "</div>";
             }
         } else {
-            echo "<p>No birds available for adoption right now.</p>";
+            echo "<p>No cats available for adoption right now.</p>";
         }
         $conn->close();
         ?>

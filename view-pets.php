@@ -5,6 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>View Pets | PetConnect</title>
+  <audio id="catAudio" src="audio/cat.mp3" preload="auto"></audio>
+  <audio id="dogAudio" src="audio/dog.mp3" preload="auto"></audio>
+  <audio id="birdAudio" src="audio/birds.mp3" preload="auto"></audio>
+  <audio id="fishAudio" src="audio/fish.mp3" preload="auto"></audio>
   <style>
     * {
       box-sizing: border-box;
@@ -120,26 +124,41 @@
 <h2>Choose a Pet Category</h2>
 
 <div class="cards-container">
-<a href="explorecat.php" class="card">
+  <div class="card" onclick="playAndNavigate('catAudio', 'explorecat.php')">
     <img src="images/fs6h_dhmp_230425.jpg" alt="Cats"> 
     <h3>Cats</h3>
-  </a>
+  </div>
 
-  <a href="exploredog.php" class="card">
+  <div class="card" onclick="playAndNavigate('dogAudio', 'exploredog.php')">
     <img src="images/dog-image.jpg" alt="Dogs">
     <h3>Dogs</h3>
-  </a>
+  </div>
 
-  <a href="explorebird.php" class="card">
+  <div class="card" onclick="playAndNavigate('birdAudio', 'explorebird.php')">
     <img src="images/bird.png" alt="Birds">
     <h3>Birds</h3>
-  </a>
+  </div>
 
-  <a href="explorefish.php" class="card">
+  <div class="card" onclick="playAndNavigate('fishAudio', 'explorefish.php')">
     <img src="images/fish-image.png" alt="Fish"> 
     <h3>Fish</h3>
-  </a>
+  </div>
 </div>
+
+<script>
+function playAndNavigate(audioId, page) {
+  const audio = document.getElementById(audioId);
+  
+  // Reset and play the audio
+  audio.currentTime = 0;
+  audio.play();
+
+  // Wait for the audio to finish or for 2 seconds, whichever comes first
+  setTimeout(() => {
+    window.location.href = page;
+  }, Math.min(audio.duration * 1000, 2000));
+}
+</script>
 
 <div class="footer">
   &copy; 2025 PetConnect | Built with ❤️ by Students

@@ -118,7 +118,7 @@ $result = $conn->query($sql);
     </style>
 </head>
 <body>
-    <h2>Available cat for Adoption </h2>
+    <h2>Available  Dog for Adoption </h2>
     <div class="container">
         <?php
         if ($result->num_rows > 0) {

@@ -1,5 +1,9 @@
 <?php
 session_start();
+// Temporary debug info
+echo "<!-- Debug: ";
+var_dump($_SESSION);
+echo " -->";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -156,6 +160,9 @@ session_start();
 
       <?php if (isset($_SESSION['user_id'])): ?>
         <span>👋 Welcome, <?php echo htmlspecialchars($_SESSION['fname']); ?></span>
+        <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
+          <a href="admin/dashboard.php" class="cta-btn" style="background-color: #db4437;">Admin Panel</a>
+        <?php endif; ?>
         <a href="logout.php" class="cta-btn register">Logout</a>
       <?php else: ?>
         <a href="login.php" class="cta-btn">Login</a>
